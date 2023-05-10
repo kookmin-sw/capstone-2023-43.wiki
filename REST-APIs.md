@@ -9,7 +9,8 @@
 ```json
 {
     "_id": "user_id",
-    "is_preg
+    "is_pregnancy" : false,
+
 }
 ```
 
@@ -45,4 +46,46 @@ DUR 정보를 기반으로 한 복용 적합성 테스트
     * str, default = ""
     * 복용기록과 같은 이름을 가진 복용기록을 가져옴
 
+### Response
 
+#### 성공
+
+```json
+{
+  "result": "ok",
+  "datas": [
+    {
+      "id": "pill_history_id",
+      "name": "name",
+      "pills": [
+        201900000
+      ],
+      "start_date": "YYYY-MM-DDThh:mm:ss.00Z",
+      "end_date": "YYYY-MM-DDThh:mm:ss.00Z"
+    }
+  ]
+}
+```
+
+#### 실패
+
+```json
+{"result": "Unauthoriazation"}
+{"result": "No User Data"}
+{"result": "choose one parameter from all_histories and only_ended_histories"}
+```
+
+## GET /pillbox/users/pill_histories/{pill_histories_id}
+
+하나의 pill_history를 가져온다.
+
+### Parameters
+* pill_histories_id
+    * str, default = None
+
+### Response
+#### 성공 
+해당된 pill_history를 가져온다.
+```json
+{"result": "ok", "datas" : pill_history}
+```
