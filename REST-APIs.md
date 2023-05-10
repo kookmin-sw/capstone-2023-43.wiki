@@ -12,14 +12,34 @@
 
 ## POST /pillbox/users
 ### Request
+User model을 받는다. 
 ### Response
+#### 성공
+```json
+{"result" : "ok"}
+```
+#### 실패
+```json
+// status : 400
+{"result": "already exists"}
+```
 
 
 ## PATCH /pillbox/users
 ### Request
+User 모델을 받는다.
 ### Response
-
-
+#### 성공
+```json
+{"result" : "ok"}
+```
+#### 실패
+```json
+// status : 400
+{"result": "not exist User"}
+// status : 400
+{"result": "not updated"}
+```
 # Validation 
 
 DUR 정보를 기반으로 한 복용 적합성 테스트
@@ -31,7 +51,18 @@ DUR 정보를 기반으로 한 복용 적합성 테스트
 
 ## POST /pillbox/users/validation
 ### Request
+Validation model
 ### Response
+#### 적합
+```json
+{"result" : "ok"}
+```
+#### 부적합
+status code : 200
+```json
+{"result" : "can not mix with [pills]"}
+{"result" : "user can not use pills, because [Taboo cases]"}
+```
 
 
 # Pill_histories
@@ -102,3 +133,4 @@ DUR 정보를 기반으로 한 복용 적합성 테스트
 
 # Pills
 ## GET /pillbox/pills/{item_seq}
+item_seq에 맞는 정보를 html 페이지로 보여줌
