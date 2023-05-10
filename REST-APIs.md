@@ -7,11 +7,7 @@
 ### Return
 
 ```json
-{
-    "_id": "user_id",
-    "is_pregnancy" : false,
-
-}
+{"result" : "ok", "datas": user}
 ```
 
 ## POST /pillbox/users
@@ -53,17 +49,7 @@ DUR 정보를 기반으로 한 복용 적합성 테스트
 ```json
 {
   "result": "ok",
-  "datas": [
-    {
-      "id": "pill_history_id",
-      "name": "name",
-      "pills": [
-        201900000
-      ],
-      "start_date": "YYYY-MM-DDThh:mm:ss.00Z",
-      "end_date": "YYYY-MM-DDThh:mm:ss.00Z"
-    }
-  ]
+  "datas": [pill_histories]
 }
 ```
 
@@ -72,6 +58,7 @@ DUR 정보를 기반으로 한 복용 적합성 테스트
 ```json
 {"result": "Unauthoriazation"}
 {"result": "No User Data"}
+// 매개변수 충돌
 {"result": "choose one parameter from all_histories and only_ended_histories"}
 ```
 
@@ -89,3 +76,20 @@ DUR 정보를 기반으로 한 복용 적합성 테스트
 ```json
 {"result": "ok", "datas" : pill_history}
 ```
+#### 실패
+```json
+{"result": "there is no data with" history_id}
+```
+
+## POST /pillbox/users/pill_histories
+### Request
+### Response
+## PATCH /pillbox/users/pill_histories
+### Request
+### Response
+## DELETE /pillbox/users/pill_histories
+### Request
+### Response
+
+# Pills
+## GET /pillbox/pills/{item_seq}
