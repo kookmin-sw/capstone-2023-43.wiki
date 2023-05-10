@@ -11,8 +11,14 @@
 ```
 
 ## POST /pillbox/users
+### Request
+### Response
+
 
 ## PATCH /pillbox/users
+### Request
+### Response
+
 
 # Validation 
 
@@ -24,6 +30,9 @@ DUR 정보를 기반으로 한 복용 적합성 테스트
 * 임신여부
 
 ## POST /pillbox/users/validation
+### Request
+### Response
+
 
 # Pill_histories
 
