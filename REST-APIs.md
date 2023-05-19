@@ -4,6 +4,8 @@
 [상세](https://github.com/kookmin-sw/capstone-2023-43/wiki/REST-APIs-PresetTime)
 # Pill_histories
 [상세](https://github.com/kookmin-sw/capstone-2023-43/wiki/REST-APIs-Pill_histories)
+# Validation
+[상세](https://github.com/kookmin-sw/capstone-2023-43/wiki/REST-APIs-Validation)
 
 # Utils
 ## GET /pillbox/pills/{item_seq}
