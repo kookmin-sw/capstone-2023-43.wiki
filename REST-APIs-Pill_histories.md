@@ -1,0 +1,102 @@
+# Pill_histories
+
+의약품 복용 기록을 관리함
+
+## GET /pillbox/user/pill_histories
+
+### Parameters
+* ended_histories
+    * boolean, default = false
+    * 모든 복용기록도 가져옴
+* only_ended_histories
+    * boolean, default = false
+    * 복용기간이 끝난 데이터를 가져옴 (서버시간 기준)
+* name
+    * str, default = ""
+    * 복용기록과 같은 이름을 가진 복용기록을 가져옴
+
+### Response
+
+#### 성공
+
+```json
+{
+  "result": "ok",
+  "datas": [pill_histories]
+}
+```
+
+#### 실패
+
+```json
+// status code 401
+{"result": "Unauthoriazation"}
+// status code 404
+{"result": "No User Data"}
+// 매개변수 충돌 status code 400
+{"result": "choose one parameter from all_histories and only_ended_histories"}
+```
+
+## GET /pillbox/users/pill_histories/{pill_histories_id}
+
+하나의 pill_history를 가져온다.
+
+### Parameters
+* pill_histories_id
+    * str, default = None
+
+### Response
+#### 성공 
+해당된 pill_history를 가져온다.
+```json
+{"result": "ok", "datas" : pill_history}
+```
+#### 실패
+```json
+{"result": "there is no data with" history_id}
+```
+
+## POST /pillbox/users/pill_histories
+### Request
+Pill_History
+### Response
+#### 성공
+```json
+{"result" : "ok", "data" : objectId}
+```
+#### 실패
+```json
+{"result": "Need history name"}
+{"result": "Need start_date and end_date"}
+{"result": "start_date less then end_date"}
+{"result": "Need pill list"}
+{"result": "pill history already exists"}
+```
+## PATCH /pillbox/users/pill_histories
+### Request
+Pill_History
+### Response
+#### 성공
+```json
+{"result": "ok"}
+```
+#### 실패
+```json
+{"result": "start_date must be less then end_date"}
+{"result": "end_date must be greater than start_date"}
+{"result": "Need pill list"}
+{"result": "history name already exist"}
+```
+## DELETE /pillbox/users/pill_histories/{history_id}
+### Parameter
+* history_id
+### Response
+#### 성공
+```json
+{"result": "ok"}
+```
+#### 실패
+```json
+{"result": "There is no data"}
+```
+
