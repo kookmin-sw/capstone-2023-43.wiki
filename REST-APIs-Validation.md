@@ -40,5 +40,4 @@ status code : 200
 노인 : "elders"
 ```json
 {"result" : "not ok", "mix_taboos" : [조합상 안좋은 의약품 코드들], "taboo_case": [사용자와 조합이 안좋은 케이스]}
-{"result" : "user can not use pills, because [Taboo cases]"}
 ```
