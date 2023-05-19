@@ -34,7 +34,11 @@ Validation model
 ```
 #### 부적합
 status code : 200
+사용자와 조합이 안좋은 케이스
+특정 나이대 : "certen age group"
+임신부 : "pregnancy"
+노인 : "elders"
 ```json
-{"result" : "can not mix with [pills]"}
+{"result" : "not ok", "mix_taboos" : [조합상 안좋은 의약품 코드들], "taboo_case": [사용자와 조합이 안좋은 케이스]}
 {"result" : "user can not use pills, because [Taboo cases]"}
 ```
