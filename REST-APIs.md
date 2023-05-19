@@ -47,9 +47,75 @@ POST /pillbox/users 참조
 
 # Preset_times
 
+## GET /pillbox/users/preset_times
+유저의 모든 미리지정된 복용시간을 가져온다.
+### Response
+#### 성공
+```json
+{"result": "ok", "data": [preset_time]}
+```
+#### 실패
+* 404 
+   * 등록된 복용시간이 없는 경우
+## GET /pillbox/users/preset_times/{:preset_time_id}
+
+### Response
+#### 성공
+```json
+{"result": "ok", "data": preset_time}
+```
+#### 실패
+* 404 
+   * 해당 복용시간이 없는 경우
+
+## POST /pillbox/users/preset_times/
+### Request Body
+모델 참조
+### Response
+#### 성공
+```json
+{"result": "ok", "data": preset_time_id}
+```
+#### 실패
+* 400
+   * 같은 이름으로 존재할때 "already exist name"
+   * 시간이 형식에 맞지 않을 때 "need right time format(ISO)"
+
+## PATCH /pillbox/users/preset_times/{preset_time_id}
+POST /pillbox/users/preset_times와 동일하나 Id가 이상하면 400 "invalid preset time id"가 응답으로 온다.
+
+## DELETE /pillbox/users/preset_times/{preset_times_id}
+### Response
+#### 성공
+```json
+{"result":"ok"}
+```
+#### 실패
+* 400
+    * id가 이상할 경우 "invalid preset time id"
+* 404
+    * 해당 복용시간이 없는경우 "There is no data"
+
 # Validation 
 
 DUR 정보를 기반으로 한 복용 적합성 테스트
+
+받은 Item_seq 배열과 이미 복용하고 있는 의약품 item_seq들과 적합성을 테스트한다.
+
+받은 item_seq 배열에서 마지막 것은 적합성 테스트를 하지 않는 의약품의 품목코드이고,
+ 
+나머지는 이전 요청들에서 검증된 의약품 코드이다.
+
+[{이미 이전 요청들에서 테스트를 거친 의약품} | {이번에 추가하는 의약품의 품목코드} ]
+
+검증할 수록 배열들이 길어진다.
+
+병용 테스트 시 
+[이미 DB에 등록된 품목코드] + [이미 이전 요청들에서 테스트를 거친 의약품], {이번에 추가하는 의약품의 품목코드} 
+
+이렇게 테스트한다.
+
+사용자의 조합 테스트는 {이번에 추가하는 의약품의 품목코드} 이다.
 
 기반 정보
 * 병용 (의약품들의 조합)
@@ -70,7 +136,6 @@ status code : 200
 {"result" : "can not mix with [pills]"}
 {"result" : "user can not use pills, because [Taboo cases]"}
 ```
-
 
 # Pill_histories
 
