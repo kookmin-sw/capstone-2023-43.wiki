@@ -28,14 +28,11 @@
 
 #### 실패
 
-```json
-// status code 401
-{"result": "Unauthoriazation"}
-// status code 404
-{"result": "No User Data"}
-// 매개변수 충돌 status code 400
-{"result": "choose one parameter from all_histories and only_ended_histories"}
-```
+* 404
+    * 해당 유저가 없을때 "user not found"
+    * 복용기록들을 찾을 수 없을 때 "not found pill histories"
+* 400
+    * all_histories 와 only_ended_histories 가 모두 올때 "choose one parameter from all_histories and only_ended_histories"
 
 ## GET /pillbox/users/pill_histories/{pill_histories_id}
 
@@ -52,9 +49,11 @@
 {"result": "ok", "datas" : pill_history}
 ```
 #### 실패
-```json
-{"result": "there is no data with" history_id}
-```
+* 400
+    * 맞지 않는 id가 온경우 "pass invalid history id"
+* 404
+    * 해당 유저가 없을때 "user not found"
+    * 복용기록들을 찾을 수 없을 때 "not found pill histories" or "there is no data with [history_id]"
 
 ## POST /pillbox/users/pill_histories
 ### Request
@@ -65,13 +64,16 @@ Pill_History
 {"result" : "ok", "data" : objectId}
 ```
 #### 실패
-```json
-{"result": "Need history name"}
-{"result": "Need start_date and end_date"}
-{"result": "start_date less then end_date"}
-{"result": "Need pill list"}
-{"result": "pill history already exists"}
-```
+* 400
+    * 이름이 없는 경우 "Need history name"
+    * 날짜가 없는 경우 "Need start_date and end_date"
+    * 날짜가 유효하지 않는 경우 "start_date less then end_date"
+    * 표준품목코드 리스트가 없는 경우 "Need pill list"
+    * 등록된 복용시간이 존재하지 않는 경우 "preset_time_id not exist"
+    * 표준품목코드(9글자)에 맞지 않는 경우 "Invalid item_seq {pill}"
+* 409
+    * 해당 기록 이름이 존재하는 경우 "pill history already exists"
+
 ## PATCH /pillbox/users/pill_histories
 ### Request
 Pill_History
@@ -81,12 +83,7 @@ Pill_History
 {"result": "ok"}
 ```
 #### 실패
-```json
-{"result": "start_date must be less then end_date"}
-{"result": "end_date must be greater than start_date"}
-{"result": "Need pill list"}
-{"result": "history name already exist"}
-```
+POST /pillbox/users/pill_histories와 동일함
 ## DELETE /pillbox/users/pill_histories/{history_id}
 ### Parameter
 * history_id
@@ -96,7 +93,8 @@ Pill_History
 {"result": "ok"}
 ```
 #### 실패
-```json
-{"result": "There is no data"}
-```
+* 400
+    * history_id가 적절하지 않는 경우 "invalid history id"
+* 404
+    * 복용기록이 존재하지 않는 경우 "There is no data"
 
