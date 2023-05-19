@@ -1,7 +1,7 @@
 # Users
 [상세](https://github.com/kookmin-sw/capstone-2023-43/wiki/REST-APIs-Users)
 # PresetTimes
-[상세](https://github.com/kookmin-sw/capstone-2023-43/wiki/REST-APIs-PrsetTime)
+[상세](https://github.com/kookmin-sw/capstone-2023-43/wiki/REST-APIs-PresetTime)
 # Pill_histories
 [상세](https://github.com/kookmin-sw/capstone-2023-43/wiki/REST-APIs-Pill_histories)
 
