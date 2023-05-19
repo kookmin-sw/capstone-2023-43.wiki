@@ -1,7 +1,9 @@
 # Users
+[상세](https://github.com/kookmin-sw/capstone-2023-43/wiki/REST-APIs-Users)
 # PresetTimes
-
+[상세](https://github.com/kookmin-sw/capstone-2023-43/wiki/REST-APIs-PrsetTimes)
 # Pill_histories
+[상세](https://github.com/kookmin-sw/capstone-2023-43/wiki/REST-APIs-Pill_histories)
 
 # Utils
 ## GET /pillbox/pills/{item_seq}
